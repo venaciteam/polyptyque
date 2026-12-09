@@ -9,9 +9,10 @@
 # packaging\README.txt, notes packaging\notes\vX.Y.Z.md en anglais puis en français), merge --no-ff de dev
 # dans main, push des deux. Le script pose ensuite l'étiquette vX.Y.Z sur origin/main et publie.
 #
-# La fabrication se fait dans une copie propre sur le disque interne ($env:POLYPTYQUE_BUILD_DIR, par défaut
-# %LOCALAPPDATA%\venacity-build\polyptyque) avec packaging\fabrication-locale.ps1 ; target (compilation,
-# FFmpeg) y reste d'une version à l'autre. Fichiers produits : %LOCALAPPDATA%\venacity-build\sorties\polyptyque-<version>\.
+# La fabrication se fait dans une copie propre, hors du dépôt, avec packaging\fabrication-locale.ps1 :
+# $env:POLYPTYQUE_BUILD_DIR s'il existe, sinon $env:VENACITY_BUILD\polyptyque (dossier commun aux fabrications
+# de toutes les applis, réglé sur chaque machine), sinon %LOCALAPPDATA%\venacity-build\polyptyque. target
+# (compilation, FFmpeg) y reste d'une version à l'autre. Fichiers produits : sorties\polyptyque-<version>\, à côté.
 param([switch]$Essai, [switch]$SansTests)
 
 $ErrorActionPreference = "Stop"
@@ -25,7 +26,11 @@ function Arreter($t) { Write-Host "`n[!] $t" -ForegroundColor Red; exit 1 }
 function Verifier($quoi) { if ($LASTEXITCODE -ne 0) { Arreter "$quoi a échoué (code $LASTEXITCODE)" } }
 
 $Depot = Split-Path -Parent $PSScriptRoot
-$Cible = if ($env:POLYPTYQUE_BUILD_DIR) { $env:POLYPTYQUE_BUILD_DIR } else { Join-Path $env:LOCALAPPDATA "venacity-build\polyptyque" }
+# VENACITY_BUILD est aussi lue dans les réglages de l'utilisateur : un programme ouvert avant qu'elle soit
+# posée ne l'a pas dans son environnement.
+$Racine = if ($env:VENACITY_BUILD) { $env:VENACITY_BUILD } else { [Environment]::GetEnvironmentVariable("VENACITY_BUILD", "User") }
+if (-not $Racine) { $Racine = Join-Path $env:LOCALAPPDATA "venacity-build" }
+$Cible = if ($env:POLYPTYQUE_BUILD_DIR) { $env:POLYPTYQUE_BUILD_DIR } else { Join-Path $Racine "polyptyque" }
 
 Etape "Outils"
 foreach ($c in "git", "gh", "cargo", "dotnet", "node", "npm") {
