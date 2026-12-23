@@ -22,28 +22,34 @@
 
 ## Download
 
-**Windows 10 and 11** (64-bit), official release 1.1.2:
+**Windows 10 and 11** (64-bit):
 
 - **[Download the installer](https://github.com/venaciteam/polyptyque/releases/latest/download/Polyptyque-Setup.exe)**: the standard version, installed like any other program. If in doubt, choose this one.
 - **[Download the portable version](https://github.com/venaciteam/polyptyque/releases/latest/download/Polyptyque-portable.zip)**: no installation, unzip it to any folder, even on a USB stick.
-- **[Download the Stream Deck plugin](https://github.com/venaciteam/polyptyque/releases/latest/download/city.vena.polyptyque.streamDeckPlugin)**: beta 0.1.0.3, in English and French. Double-click the file to install it in Stream Deck 7.1 or later. From Polyptyque 1.1.0 on, Polyptyque offers to update the installed plugin itself; [connection guide](streamdeck/README.en.md#install-and-connect).
+- **[Download the Stream Deck plugin](https://github.com/venaciteam/polyptyque/releases/latest/download/city.vena.polyptyque.streamDeckPlugin)**: in beta, in English and French. Double-click the file to install it in Stream Deck 7.1 or later. From Polyptyque 1.1.0 on, Polyptyque offers to update the installed plugin itself; [connection guide](streamdeck/README.en.md#install-and-connect).
 
 macOS and Linux: not available yet.
 
-Requirements and the Windows warning on first launch: see [Installation](#installation).
+Polyptyque isn’t signed: the Windows warning on first launch, the requirements and the steps are in [Installation](#installation). All versions: [releases](../../releases).
 
----
+| Browser source | App source | Before recording |
+| --- | --- | --- |
+| ![Adding a browser source: browser, name and address on first launch](docs/captures/en/browser-source.png) | ![Adding an app source: picking one of the open windows](docs/captures/en/app-source.png) | ![Three sources ready to record, each with its preview and sound level](docs/captures/en/previews.png) |
 
 ## Contents
 
 - [Why Polyptyque](#why-polyptyque)
-- [Highlights](#highlights)
+- [What Polyptyque does](#what-polyptyque-does)
 - [Lightweight by design](#lightweight-by-design)
 - [Installation](#installation)
 - [Getting started](#getting-started)
 - [Control Polyptyque with an AI assistant](#control-polyptyque-with-an-ai-assistant)
+- [Stream Deck](#stream-deck)
 - [For editing](#for-editing)
 - [Known limitations](#known-limitations)
+- [Updates](#updates)
+- [Uninstalling](#uninstalling)
+- [Privacy](#privacy)
 - [Reporting a problem](#reporting-a-problem)
 - [For developers](#for-developers)
 - [License](#license)
@@ -54,7 +60,7 @@ Typical recording software composites several sources into a single picture and 
 
 Polyptyque works the other way around: **each window is recorded on its own**, in its own file, with **only its own sound**. Three windows make three files, on the same clock, ready to stack in a video editor.
 
-## Highlights
+## What Polyptyque does
 
 **Each window’s sound, and nothing else**
 - Every browser source has its own profile: sound from one Firefox tab doesn’t mix with another Firefox, or with Chrome or Discord.
@@ -122,7 +128,7 @@ Polyptyque has to run for hours alongside a game, a video call or several browse
 - NVIDIA graphics card: driver 570 or later. AMD and Intel cards, or CPU encoding, work too.
 
 **Install**
-1. Download `Polyptyque-Setup.exe` from the [releases page](https://github.com/venaciteam/polyptyque/releases).
+1. Download [`Polyptyque-Setup.exe`](https://github.com/venaciteam/polyptyque/releases/latest/download/Polyptyque-Setup.exe).
 2. Run it: no questions, no administrator rights. Polyptyque opens when it’s done, with a shortcut on the desktop and in the Start menu.
 
 > [!TIP]
@@ -130,19 +136,6 @@ Polyptyque has to run for hours alongside a game, a video call or several browse
 
 > [!NOTE]
 > Polyptyque isn’t digitally signed yet. Windows may show “Windows protected your PC”: click “More info”, then “Run anyway”.
-
-**Updates**
-
-Polyptyque checks for a new version at startup, then every six hours, and offers it in one click, never during a recording. In Settings, “Updates” lets you choose:
-- **Stable versions**;
-- **Stable and beta versions**: new features sooner, with more risk;
-- **Don’t check**.
-
-A beta copy gets the following betas by default, then the stable version. Switching back to stable versions doesn’t reinstall an older version: the beta stays until the next stable version.
-
-**Uninstall**
-
-Windows Settings > Apps. Scenes, settings and browser sign-ins are kept.
 
 **Portable version**
 
@@ -226,6 +219,29 @@ The global shortcuts above also work with Stream Deck’s **Hotkey** action, wit
 
 The full list, technical choices and roadmap are in the [specification](docs/cahier-des-charges.md) (in French).
 
+## Updates
+
+Polyptyque checks for a new version at startup, then every six hours, and offers it in one click, never during a recording. In Settings, “Updates” lets you choose:
+- **Stable versions**;
+- **Stable and beta versions**: new features sooner, with more risk;
+- **Don’t check**.
+
+A beta copy gets the following betas by default, then the stable version. Switching back to stable versions doesn’t reinstall an older version: the beta stays until the next stable version.
+
+## Uninstalling
+
+If an AI assistant is connected, disconnect it in Polyptyque first. Then: Windows Settings › Apps › Polyptyque › Uninstall. Scenes, settings, browser sign-ins and logs are kept, in `%APPDATA%\Polyptyque` and `%LOCALAPPDATA%\Polyptyque`: these folders can be deleted by hand. Recordings aren’t touched.
+
+Portable version: first turn off “Start Polyptyque when Windows starts” if it’s on, then delete the folder. Scenes, settings and sign-ins go with it.
+
+## Privacy
+
+Polyptyque collects nothing and sends nothing. Recordings, settings, browser sign-ins and logs stay on your computer. It only goes online to check GitHub for updates and download them, which can be turned off in Settings. The browsers it opens connect to the sites you choose, as usual.
+
+“Report a problem…” opens a GitHub page in your browser, with the version, Windows and graphics card already in its address. At launch, Polyptyque deletes its logs older than 30 days.
+
+Control by another program is off by default and limited to programs on this computer; an online AI assistant sends what it reads to its provider (see [Control Polyptyque with an AI assistant](#control-polyptyque-with-an-ai-assistant)).
+
 ## Reporting a problem
 
 Settings > “Report a problem…” (also offered after an interrupted recording) prepares a report file: version, Windows, graphics card, a summary of the settings without any paths, and the recent logs. Your user folder and Windows account name are masked. Polyptyque then shows the file in File Explorer and opens a pre-filled GitHub issue page: describe the problem there and attach the file, after reading it if you like. Polyptyque never sends anything by itself. Issues are public, and a GitHub account is required.
@@ -251,7 +267,7 @@ Only `polyptyque-windows` depends on the operating system: a port to macOS or Li
 
 **Build and test**
 
-Development and user testing use local builds, without waiting for GitHub. `packaging/fabrication-locale.ps1` builds the Windows app, and the [Stream Deck plugin](streamdeck/README.en.md#build-and-verify) has its own local build. GitHub workflows run only for release tags (`v*`) or a manual dispatch.
+Everything is built locally. `packaging/fabrication-locale.ps1` builds the Windows app, and the [Stream Deck plugin](streamdeck/README.en.md#build-and-verify) has its own local build.
 
 ```sh
 cargo test --workspace                                    # tests, including simulated sessions (requires FFmpeg)
@@ -280,9 +296,15 @@ Demo mode makes it possible to work on the interface without Windows. Environmen
 
 French is the source language, written in the code (`@tr()` in Slint, `tr!` in Rust). The English text lives in a gettext catalog, `crates/polyptyque-app/lang/en/LC_MESSAGES/polyptyque-app.po`, built into the executable. `cargo test -p polyptyque-app --test catalogue` fails if any text has no English version or if its placeholders don’t match; `POLYPTYQUE_CATALOGUE=maj` before the same command updates the catalogs. Terms and writing rules for English: [English glossary](docs/lexique-anglais.md) (in French).
 
+### Publishing a release
+
+On a Windows PC, with `scripts/publier.ps1`: the steps are in [AGENTS.md](AGENTS.md#branches-and-releases).
+
 ## License
 
-Polyptyque is free software, under the [GPL v3 or later](LICENSE). It relies on:
+Polyptyque is free and open source, under the [GPL v3 or later](LICENSE). © 2026 Venacity
+
+It relies on:
 - [FFmpeg](https://ffmpeg.org), shipped alongside under its own GPL license;
 - [Slint](https://slint.dev);
 - [Velopack](https://velopack.io);
