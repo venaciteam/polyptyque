@@ -246,6 +246,8 @@ Le pilotage par un autre programme est coupé au départ et réservé aux progra
 
 Réglages > « Signaler un problème… » (aussi proposé après un enregistrement interrompu) prépare un rapport : version, Windows, carte graphique, résumé des réglages sans aucun chemin, et journaux récents. Le dossier personnel et le nom du compte Windows y sont masqués. Polyptyque montre ensuite le fichier dans l'Explorateur et ouvre une page d'issue GitHub pré-remplie : il reste à y décrire le problème et à joindre le fichier, après l'avoir relu si besoin. Polyptyque n'envoie rien lui-même. Une issue est publique, et un compte GitHub est nécessaire.
 
+Sans compte GitHub, ou pour un message privé : contact@vena.city.
+
 ## Pour développer
 
 **Organisation**

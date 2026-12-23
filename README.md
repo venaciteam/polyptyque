@@ -248,6 +248,8 @@ Settings > “Report a problem…” (also offered after an interrupted recordin
 
 The report and logs are written in French, so that diagnostics stay searchable in a single language.
 
+Without a GitHub account, or for a private message: contact@vena.city.
+
 ## For developers
 
 **Layout**
