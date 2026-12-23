@@ -22,30 +22,36 @@
 
 ## Télécharger
 
-**Windows 10 et 11** (64 bits), version officielle 1.1.2 :
+**Windows 10 et 11** (64 bits) :
 
 - **[Télécharger l'installateur](https://github.com/venaciteam/polyptyque/releases/latest/download/Polyptyque-Setup.exe)** : la version classique, qui s'installe comme un logiciel habituel. Dans le doute, choisir celle-ci.
 - **[Télécharger la version portable](https://github.com/venaciteam/polyptyque/releases/latest/download/Polyptyque-portable.zip)** : sans installation, à décompresser dans le dossier de son choix, même sur une clé USB.
-- **[Télécharger le plugin Stream Deck](https://github.com/venaciteam/polyptyque/releases/latest/download/city.vena.polyptyque.streamDeckPlugin)** : bêta 0.1.0.3, en français et en anglais. Double-cliquer sur le fichier pour l'installer dans Stream Deck 7.1 ou suivant. À partir de Polyptyque 1.1.0, Polyptyque propose lui-même de mettre à jour le plugin installé ; [guide de connexion](streamdeck/README.md#installer-et-connecter).
+- **[Télécharger le plugin Stream Deck](https://github.com/venaciteam/polyptyque/releases/latest/download/city.vena.polyptyque.streamDeckPlugin)** : en bêta, en français et en anglais. Double-cliquer sur le fichier pour l'installer dans Stream Deck 7.1 ou suivant. À partir de Polyptyque 1.1.0, Polyptyque propose lui-même de mettre à jour le plugin installé ; [guide de connexion](streamdeck/README.md#installer-et-connecter).
 
 macOS et Linux : pas encore disponibles.
 
-Configuration requise et message de Windows au premier lancement : voir [Installation](#installation).
+Polyptyque n'est pas signé : le message de Windows au premier lancement, la configuration requise et les étapes sont dans [Installation](#installation). Toutes les versions : [publications](../../releases).
 
----
+| Source navigateur | Source application | Avant d'enregistrer |
+| --- | --- | --- |
+| ![Ajout d'une source navigateur : navigateur, nom et adresse au premier lancement](docs/captures/fr/interface-ajout-navigateur.png) | ![Ajout d'une source application : choix d'une fenêtre parmi celles qui sont ouvertes](docs/captures/fr/interface-ajout-application.png) | ![Trois sources prêtes, avec leur aperçu et leur niveau sonore, avant de lancer l'enregistrement](docs/captures/fr/interface-apercus.png) |
 
 ## Sommaire
 
 - [Pourquoi Polyptyque](#pourquoi-polyptyque)
-- [Ses atouts](#ses-atouts)
+- [Ce que fait Polyptyque](#ce-que-fait-polyptyque)
 - [Léger par conception](#léger-par-conception)
 - [Installation](#installation)
 - [Prise en main](#prise-en-main)
 - [Piloter Polyptyque avec un assistant IA](#piloter-polyptyque-avec-un-assistant-ia)
+- [Stream Deck](#stream-deck)
 - [Pour le montage](#pour-le-montage)
 - [Limites connues](#limites-connues)
+- [Mises à jour](#mises-à-jour)
+- [Désinstallation](#désinstallation)
+- [Confidentialité](#confidentialité)
 - [Signaler un problème](#signaler-un-problème)
-- [Pour les développeurs](#pour-les-développeurs)
+- [Pour développer](#pour-développer)
 - [Licence](#licence)
 
 ## Pourquoi Polyptyque
@@ -54,7 +60,7 @@ Les logiciels d'enregistrement classiques composent une seule image à partir de
 
 Polyptyque fait l'inverse : **chaque fenêtre est enregistrée à part**, dans son propre fichier, avec **uniquement son propre son**. Trois fenêtres donnent trois fichiers, calés sur la même horloge, prêts à être superposés dans un logiciel de montage.
 
-## Ses atouts
+## Ce que fait Polyptyque
 
 **Le son de chaque fenêtre, et rien d'autre**
 - Chaque source navigateur a son propre profil : le son d'un onglet de Firefox ne se mélange pas avec celui d'un autre Firefox, ni avec Chrome ou Discord.
@@ -77,7 +83,7 @@ Polyptyque fait l'inverse : **chaque fenêtre est enregistrée à part**, dans s
 - Début et fin à heure fixe, une seule fois ou certains jours de la semaine : chaque programmation lance une scène, y compris la nuit (créneaux qui passent minuit) et aux changements d'heure.
 - Tant qu'une programmation est active, l'ordinateur et l'écran ne se mettent pas en veille d'eux-mêmes. Fermer la fenêtre propose de continuer en arrière-plan, avec l'icône de Polyptyque près de l'horloge, et Polyptyque peut se lancer au démarrage de Windows directement en arrière-plan, pour que les programmations survivent à un redémarrage.
 - Démarrage manqué (Polyptyque fermé ou ordinateur en veille à l'heure prévue) : à son retour pendant le créneau, Polyptyque demande s'il faut lancer l'enregistrement, et le lance seul au bout de deux minutes sans réponse.
-- La programmation n'arrête que ce qu'elle a lancé : un enregistrement lancé à la main pendant un créneau n'est arrêté à l'heure de fin que si on l'accepte. Arrêter à la main un enregistrement programmé demande confirmation.
+- La programmation n'arrête que ce qu'elle a lancé : un enregistrement lancé à la main pendant un créneau n'est arrêté à l'heure de fin qu'avec un accord. Arrêter à la main un enregistrement programmé demande confirmation.
 
 **Résistant aux incidents**
 - Après un plantage ou une coupure de courant, Polyptyque fait le bilan des fichiers au lancement suivant, propose de réparer ceux qui ont été coupés net (sans perte de qualité) et de reprendre l'enregistrement.
@@ -122,31 +128,18 @@ Polyptyque doit tourner pendant des heures à côté d'un jeu, d'un appel vidéo
 - Carte NVIDIA : pilote 570 ou plus récent. Les cartes AMD et Intel, ou l'encodage par le processeur, fonctionnent aussi.
 
 **Installer**
-1. Télécharger `Polyptyque-Setup.exe` depuis la page des [versions](https://github.com/venaciteam/Polyptyque/releases).
+1. Télécharger [`Polyptyque-Setup.exe`](https://github.com/venaciteam/polyptyque/releases/latest/download/Polyptyque-Setup.exe).
 2. Le lancer : aucune question, aucun droit administrateur. Polyptyque s'ouvre à la fin, avec un raccourci sur le Bureau et dans le menu Démarrer.
 
 > [!TIP]
-> Pour les longues sessions, régler les « heures d'activité » de Windows Update (dans ses options avancées) sur la plage où l'on enregistre : Windows ne redémarre pas de lui-même pendant ces heures, sauf mise à jour imposée par une entreprise. Avec des enregistrements programmés, activer aussi « Lancer Polyptyque au démarrage de Windows ».
+> Pour les longues sessions, régler les « heures d'activité » de Windows Update (dans ses options avancées) sur la plage des enregistrements : Windows ne redémarre pas de lui-même pendant ces heures, sauf mise à jour imposée par une entreprise. Avec des enregistrements programmés, activer aussi « Lancer Polyptyque au démarrage de Windows ».
 
 > [!NOTE]
 > Polyptyque n'est pas encore signé numériquement. Windows peut afficher « Windows a protégé votre ordinateur » : cliquer sur « Informations complémentaires », puis « Exécuter quand même ».
 
-**Mises à jour**
-
-Polyptyque vérifie au démarrage, puis toutes les six heures, si une nouvelle version existe et la propose d'un clic, jamais pendant un enregistrement. Dans les réglages, « Mises à jour » permet de choisir :
-- **Versions stables** ;
-- **Versions stables et bêta** : les nouveautés plus tôt, avec plus de risques ;
-- **Ne pas rechercher**.
-
-Une copie bêta reçoit par défaut les bêtas suivantes, puis la version stable. Revenir aux versions stables ne réinstalle pas une version plus ancienne : la bêta reste jusqu'à la prochaine version stable.
-
-**Désinstaller**
-
-Paramètres de Windows > Applications. Les scènes, les réglages et les connexions des navigateurs sont conservés.
-
 **Version portable**
 
-`Polyptyque-portable.zip` s'utilise sans installation : décompresser où l'on veut (disque, clé USB), puis lancer `Polyptyque.exe` à la racine du dossier.
+`Polyptyque-portable.zip` s'utilise sans installation : le décompresser dans le dossier de son choix (disque, clé USB), puis lancer `Polyptyque.exe` à la racine du dossier.
 - Scènes, réglages, connexions des navigateurs et journaux sont rangés dans le sous-dossier `données`. Rien n'est écrit ailleurs sur le PC : déplacer le dossier, ou le copier sur un autre PC, emporte tout.
 - Les enregistrements vont dans le dossier choisi dans les réglages, ou dans `Vidéos\Polyptyque` si ce dossier n'existe pas sur ce PC.
 
@@ -226,11 +219,34 @@ Les raccourcis globaux ci-dessus fonctionnent aussi avec l'action Stream Deck **
 
 La liste complète, les choix techniques et la feuille de route sont dans le [cahier des charges](docs/cahier-des-charges.md).
 
+## Mises à jour
+
+Polyptyque vérifie au démarrage, puis toutes les six heures, si une nouvelle version existe et la propose d'un clic, jamais pendant un enregistrement. Dans les réglages, « Mises à jour » permet de choisir :
+- **Versions stables** ;
+- **Versions stables et bêta** : les nouveautés plus tôt, avec plus de risques ;
+- **Ne pas rechercher**.
+
+Une copie bêta reçoit par défaut les bêtas suivantes, puis la version stable. Revenir aux versions stables ne réinstalle pas une version plus ancienne : la bêta reste jusqu'à la prochaine version stable.
+
+## Désinstallation
+
+Si un assistant IA est connecté, le déconnecter d'abord dans Polyptyque. Ensuite : Paramètres de Windows › Applications › Polyptyque › Désinstaller. Les scènes, les réglages, les connexions des navigateurs et les journaux sont conservés, dans `%APPDATA%\Polyptyque` et `%LOCALAPPDATA%\Polyptyque` : ces dossiers peuvent être supprimés à la main. Les enregistrements ne sont pas touchés.
+
+Version portable : désactiver d'abord « Lancer Polyptyque au démarrage de Windows » s'il est activé, puis supprimer son dossier. Les scènes, les réglages et les connexions partent avec lui.
+
+## Confidentialité
+
+Polyptyque ne collecte rien et n'envoie rien. Les enregistrements, les réglages, les connexions des navigateurs et les journaux restent sur l'ordinateur. Il ne se connecte à Internet que pour chercher et télécharger ses mises à jour sur GitHub, ce qui se coupe dans les réglages. Les navigateurs qu'il ouvre se connectent, eux, aux sites choisis.
+
+« Signaler un problème… » ouvre dans le navigateur une page GitHub dont l'adresse contient déjà la version, Windows et la carte graphique. À son lancement, Polyptyque efface ses journaux de plus de 30 jours.
+
+Le pilotage par un autre programme est coupé au départ et réservé aux programmes de cet ordinateur ; un assistant IA en ligne envoie à son fournisseur ce qu'il lit (voir [Piloter Polyptyque avec un assistant IA](#piloter-polyptyque-avec-un-assistant-ia)).
+
 ## Signaler un problème
 
 Réglages > « Signaler un problème… » (aussi proposé après un enregistrement interrompu) prépare un rapport : version, Windows, carte graphique, résumé des réglages sans aucun chemin, et journaux récents. Le dossier personnel et le nom du compte Windows y sont masqués. Polyptyque montre ensuite le fichier dans l'Explorateur et ouvre une page d'issue GitHub pré-remplie : il reste à y décrire le problème et à joindre le fichier, après l'avoir relu si besoin. Polyptyque n'envoie rien lui-même. Une issue est publique, et un compte GitHub est nécessaire.
 
-## Pour les développeurs
+## Pour développer
 
 **Organisation**
 
@@ -249,7 +265,7 @@ Seule `polyptyque-windows` dépend du système : un portage vers macOS ou Linux 
 
 **Compiler et tester**
 
-Le développement et les essais utilisent les builds locaux, sans attendre GitHub. `packaging/fabrication-locale.ps1` prépare l'application sous Windows et le [plugin Stream Deck](streamdeck/README.md#construire-et-vérifier) a sa propre fabrication locale. Les workflows GitHub ne démarrent que pour un tag de publication `v*` ou sur demande manuelle.
+Tout se fabrique en local. `packaging/fabrication-locale.ps1` prépare l'application sous Windows et le [plugin Stream Deck](streamdeck/README.md#construire-et-vérifier) a sa propre fabrication locale.
 
 ```sh
 cargo test --workspace                                    # tests, dont des sessions simulées (FFmpeg requis)
@@ -278,9 +294,15 @@ Le mode démonstration permet de développer l'interface sans Windows. Des varia
 
 Le français est la langue source, écrite dans le code (`@tr()` dans Slint, `tr!` en Rust). L'anglais est dans un catalogue gettext, `crates/polyptyque-app/lang/en/LC_MESSAGES/polyptyque-app.po`, intégré à l'exécutable. `cargo test -p polyptyque-app --test catalogue` échoue si un texte n'a pas sa version anglaise ou si ses paramètres ne correspondent pas ; `POLYPTYQUE_CATALOGUE=maj` devant la même commande met les catalogues à jour. Termes et règles d'écriture de l'anglais : [lexique anglais](docs/lexique-anglais.md).
 
+### Publier une version
+
+Sur un PC, avec `scripts/publier.ps1` : les étapes sont dans [AGENTS.md](AGENTS.md#branches-and-releases) (en anglais).
+
 ## Licence
 
-Polyptyque est un logiciel libre et gratuit, sous licence [GPL v3 ou ultérieure](LICENSE). Il s'appuie sur :
+Polyptyque est un logiciel libre et gratuit, sous licence [GPL v3 ou ultérieure](LICENSE). © 2026 Venacity
+
+Il s'appuie sur :
 - [FFmpeg](https://ffmpeg.org), livré à côté sous sa propre licence GPL ;
 - [Slint](https://slint.dev) ;
 - [Velopack](https://velopack.io) ;
